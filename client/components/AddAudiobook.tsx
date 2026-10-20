@@ -1,0 +1,60 @@
+import { useState } from 'react'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { addAudiobook } from '../apis/audiobooks'
+
+function AddAudiobook() {
+  const [formData, setFormData] = useState({ title: '', author: '' })
+
+  const queryClient = useQueryClient()
+
+  const addNewAudiobook = useMutation({
+    mutationFn: ({ title, author }: { title: string; author: string }) =>
+      addAudiobook({ title, author }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['audiobooks'] })
+    },
+  })
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = e.currentTarget.value
+    const propertyName = e.currentTarget.name
+    setFormData({ ...formData, [propertyName]: newValue })
+  }
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    await addNewAudiobook.mutate(formData)
+    setFormData({ title: '', author: '' })
+  }
+
+  return (
+    <>
+      <header className="header">
+        <h1>Add Audio Book</h1>
+      </header>
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="title">Title</label>
+        <input
+          id="title"
+          onChange={handleChange}
+          type="text"
+          value={formData.title}
+          name={'title'}
+          placeholder={'Enter audiobook title'}
+        />
+        <label htmlFor="author">Author</label>
+        <input
+          id="author"
+          onChange={handleChange}
+          type="text"
+          value={formData.author}
+          name={'author'}
+          placeholder={'Enter author name'}
+        />
+        <button type="submit">Add Audiobook</button>
+      </form>
+    </>
+  )
+}
+
+export default AddAudiobook

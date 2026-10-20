@@ -1,5 +1,7 @@
 import { getAudiobooks } from '../apis/audiobooks'
 import { useQuery } from '@tanstack/react-query'
+import AddAudiobook from './AddAudiobook'
+import DeleteButton from './DeleteButton'
 
 // const audiobooks = [
 //   { id: 1, title: 'The Witch', author: 'Freida McFadden' },
@@ -20,10 +22,12 @@ function Home() {
     <>
       <header className="header">
         <h2>Home</h2>
+        <AddAudiobook />
         <ul>
           {audiobooks.map((audiobook) => (
-            <li key={audiobook.title}>
+            <li key={audiobook.id}>
               {audiobook.title + ' ' + '(' + audiobook.author + ')'}
+              <DeleteButton audiobook={audiobook} />
             </li>
           ))}
         </ul>
