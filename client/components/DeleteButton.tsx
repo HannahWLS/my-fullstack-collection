@@ -27,7 +27,11 @@ function DeleteButton(props: Props) {
 
   return (
     <>
-      <button type="button" onClick={() => handleDelete(props.audiobook.id)}>
+      <button
+        type="button"
+        className="btn-danger"
+        onClick={() => handleDelete(props.audiobook.id)}
+      >
         Delete audiobook
       </button>
     </>

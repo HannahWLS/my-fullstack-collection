@@ -22,9 +22,12 @@ function EditAudiobook() {
   if (error) return <p>Something went wrong when loading this audiobook</p>
 
   return (
-    <>
+    <div className="mx-auto w-[90%] max-w-2xl pb-20">
+      <h2 className="mb-8 text-center text-[28px] font-medium leading-tight">
+        Edit {audiobook.title}
+      </h2>
       <EditAudiobookForm audiobook={audiobook} />
-    </>
+    </div>
   )
 }
 

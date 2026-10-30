@@ -1,13 +1,46 @@
-body {
-  position: absolute;
-  top: 0;
-  left: 0;
-  margin: 0;
-  padding: 20px;
-  font: 14px 'Helvetica Neue', Helvetica, Arial, sans-serif;
+@import 'tailwindcss';
+
+/* Custom fonts (loaded from Google Fonts in index.html).
+   Overriding these theme variables means font-sans and font-serif use them */
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'DM Serif Display', ui-serif, Georgia, serif;
 }
 
-.cover {
-  width: 120px;
-  height: auto;
+body {
+  @apply bg-[#F2EDE6] font-sans text-[#435047];
+}
+
+/* Shared form styles for the Add and Edit pages.
+   Styling labels/inputs inside .audiobook-form means each input
+   doesn't need its own long list of classes */
+@layer components {
+  .audiobook-form {
+    @apply flex max-w-2xl flex-col gap-2 rounded-xl border border-[#BA2CFF] bg-[#F2E7E7] p-6 sm:p-10;
+  }
+
+  .audiobook-form label {
+    @apply mt-4 text-[11px] font-bold uppercase tracking-[1.5px] first:mt-0;
+  }
+
+  .audiobook-form input,
+  .audiobook-form textarea {
+    @apply w-full rounded-lg border border-[#435047]/40 bg-white px-4 py-3 text-sm placeholder:text-[#6B6F69] focus-visible:border-[#BA2CFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BA2CFF];
+  }
+
+  .audiobook-form textarea {
+    @apply min-h-32;
+  }
+
+  .form-actions {
+    @apply mt-8 flex flex-wrap gap-4;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-3 rounded-lg bg-[#435047] px-7 py-4 font-semibold uppercase tracking-[1.5px] text-white shadow-md transition-colors hover:bg-[#BA2CFF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#435047];
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-3 rounded-lg border-2 border-[#A3261B] px-7 py-4 font-semibold uppercase tracking-[1.5px] text-[#A3261B] transition-colors hover:bg-[#A3261B] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A3261B];
+  }
 }

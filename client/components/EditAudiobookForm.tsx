@@ -48,7 +48,7 @@ function EditAudiobookForm(props: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="audiobook-form">
       <label htmlFor="title">Title</label>
       <input
         id="title"
@@ -106,8 +106,12 @@ function EditAudiobookForm(props: Props) {
         name={'cover_url'}
         placeholder={'https://...'}
       />
-      <button type="submit">Save Changes</button>
-      <DeleteButton audiobook={props.audiobook} />
+      <div className="form-actions">
+        <button type="submit" className="btn-primary">
+          Save changes
+        </button>
+        <DeleteButton audiobook={props.audiobook} />
+      </div>
     </form>
   )
 }

@@ -42,10 +42,7 @@ function AddAudiobookForm() {
 
   return (
     <>
-      <header className="header">
-        <h2>Add Audio Book</h2>
-      </header>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="audiobook-form">
         <label htmlFor="title">Title</label>
         <input
           id="title"
@@ -103,7 +100,11 @@ function AddAudiobookForm() {
           name={'cover_url'}
           placeholder={'https://...'}
         />
-        <button type="submit">Add Audiobook</button>
+        <div className="form-actions">
+          <button type="submit" className="btn-primary">
+            Add audiobook
+          </button>
+        </div>
       </form>
     </>
   )

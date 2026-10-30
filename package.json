@@ -38,6 +38,7 @@
   },
   "devDependencies": {
     "@devacademy/eslint-config": "^1.10.2",
+    "@tailwindcss/vite": "^4.1.14",
     "@tanstack/eslint-plugin-query": "^5.12.2",
     "@tanstack/react-query": "^5.12.2",
     "@tanstack/react-query-devtools": "^5.13.3",
@@ -67,6 +68,7 @@
     "react-router": "^7.13.0",
     "sass": "^1.50.1",
     "supertest": "^7.2.2",
+    "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "^5.3.3",
     "vite": "^7.3.1",
