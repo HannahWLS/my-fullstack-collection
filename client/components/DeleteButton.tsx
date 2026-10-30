@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Audiobook } from '../../models/audiobooks'
 import { deleteAudiobook } from '../apis/audiobooks'
+import { useNavigate } from 'react-router'
 
 interface Props {
   audiobook: Audiobook
@@ -8,20 +9,27 @@ interface Props {
 
 function DeleteButton(props: Props) {
   const queryClient = useQueryClient()
+  const navigate = useNavigate()
 
   const deleteAudiobookMutation = useMutation({
     mutationFn: (id: number) => deleteAudiobook(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['audiobooks'] })
+      navigate('/')
     },
   })
-  const handleDelete = async (id: number) => {
-    console.log(`Deleting audiobook with id: ${id}`)
-    await deleteAudiobookMutation.mutate(id)
+
+  const handleDelete = (id: number) => {
+    if (window.confirm('Delete this audiobook?')) {
+      deleteAudiobookMutation.mutate(id)
+    }
   }
+
   return (
     <>
-      <button onClick={() => handleDelete(props.audiobook.id)}>Delete</button>
+      <button type="button" onClick={() => handleDelete(props.audiobook.id)}>
+        Delete audiobook
+      </button>
     </>
   )
 }
