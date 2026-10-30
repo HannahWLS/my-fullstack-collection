@@ -20,7 +20,7 @@ function Home() {
   return (
     <>
       <header className="header">
-        <h2>Home</h2>
+        <h3>Great stories, no page-turning required.</h3>
         <Link to="/audiobooks/add" className="button">
           Add audiobook
         </Link>
