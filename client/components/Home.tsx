@@ -1,7 +1,6 @@
 import { getAudiobooks } from '../apis/audiobooks'
 import { useQuery } from '@tanstack/react-query'
-import AddAudiobook from './AddAudiobook'
-import DeleteButton from './DeleteButton'
+import { Link } from 'react-router'
 
 // const audiobooks = [
 //   { id: 1, title: 'The Witch', author: 'Freida McFadden' },
@@ -22,12 +21,28 @@ function Home() {
     <>
       <header className="header">
         <h2>Home</h2>
-        <AddAudiobook />
+        <Link to="/audiobooks/add" className="button">
+          Add audiobook
+        </Link>
         <ul>
           {audiobooks.map((audiobook) => (
             <li key={audiobook.id}>
-              {audiobook.title + ' ' + '(' + audiobook.author + ')'}
-              <DeleteButton audiobook={audiobook} />
+              {audiobook.cover_url && (
+                <img
+                  className="cover"
+                  src={audiobook.cover_url}
+                  alt={`Cover of ${audiobook.title} by ${audiobook.author}`}
+                />
+              )}
+              <h3>
+                <Link to={`/audiobooks/${audiobook.id}`}>
+                  {audiobook.title}
+                </Link>
+              </h3>
+              <p>{audiobook.author}</p>
+              <p>Narrated by {audiobook.narrator}</p>
+              <p>Length: {audiobook.length}</p>
+              {audiobook.description && <p>{audiobook.description}</p>}
             </li>
           ))}
         </ul>

@@ -1,4 +1,4 @@
-import Home from './Home'
+import { Outlet } from 'react-router'
 
 function App() {
   return (
@@ -7,7 +7,7 @@ function App() {
         <h1>My Collection</h1>
       </header>
       <section className="main">
-        <Home />
+        <Outlet />
       </section>
     </>
   )

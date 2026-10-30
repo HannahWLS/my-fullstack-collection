@@ -6,3 +6,8 @@ body {
   padding: 20px;
   font: 14px 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
+
+.cover {
+  width: 120px;
+  height: auto;
+}
