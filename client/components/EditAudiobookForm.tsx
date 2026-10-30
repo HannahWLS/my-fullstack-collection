@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
 import { updateAudiobook } from '../apis/audiobooks'
 import { Audiobook, AudiobookData } from '../../models/audiobooks'
+import DeleteButton from './DeleteButton'
 
 // The edit FORM: only rendered once EditAudiobook has loaded the book,
 // so the book is already available on the first render.
@@ -106,6 +107,7 @@ function EditAudiobookForm(props: Props) {
         placeholder={'https://...'}
       />
       <button type="submit">Save Changes</button>
+      <DeleteButton audiobook={props.audiobook} />
     </form>
   )
 }

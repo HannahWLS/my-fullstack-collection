@@ -38,7 +38,6 @@ function AddAudiobookForm() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     addNewAudiobook.mutate(formData)
-    setFormData(emptyForm)
   }
 
   return (
