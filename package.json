@@ -33,6 +33,7 @@
     "@devacademy/eslint-config": "^1.10.2",
     "express": "^4.22.1",
     "knex": "^2.5.1",
+    "pg": "^8.23.1",
     "sqlite3": "^5.1.7",
     "superagent": "^10.2.2"
   },
@@ -84,5 +85,8 @@
     "semi": false,
     "singleQuote": true
   },
-  "browserslist": "> 2%, not dead"
+  "browserslist": "> 2%, not dead",
+
+  "render:build": "npm install && npm run build && npm prune --omit=dev && NODE_ENV='production' npm run knex migrate:latest",
+"render:start": "node dist/server.js"
 }
