@@ -1,15 +1,22 @@
 import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { addAudiobook } from '../apis/audiobooks'
+import { AudiobookData } from '../../models/audiobooks'
 
 function AddAudiobook() {
-  const [formData, setFormData] = useState({ title: '', author: '' })
+  const [formData, setFormData] = useState<AudiobookData>({
+    title: '',
+    author: '',
+    narrator: '',
+    length: '',
+    description: null,
+    cover_url: null,
+  })
 
   const queryClient = useQueryClient()
 
   const addNewAudiobook = useMutation({
-    mutationFn: ({ title, author }: { title: string; author: string }) =>
-      addAudiobook({ title, author }),
+    mutationFn: (audiobook: AudiobookData) => addAudiobook(audiobook),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['audiobooks'] })
     },
@@ -24,7 +31,14 @@ function AddAudiobook() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     await addNewAudiobook.mutate(formData)
-    setFormData({ title: '', author: '' })
+    setFormData({
+      title: '',
+      author: '',
+      narrator: '',
+      length: '',
+      description: null,
+      cover_url: null,
+    })
   }
 
   return (
