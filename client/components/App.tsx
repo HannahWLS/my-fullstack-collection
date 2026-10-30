@@ -39,6 +39,9 @@ function App() {
       <main>
         <Outlet />
       </main>
+      <footer className="mx-auto max-w-[1800px] px-[5%] pb-10 text-center text-xs text-[#5F635D]">
+        <p>Claude Code used for CSS</p>
+      </footer>
     </>
   )
 }
