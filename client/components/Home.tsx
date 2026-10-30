@@ -44,7 +44,7 @@ function Home() {
 
                 {/* Icons are decorative (aria-hidden), so the sr-only text
                     gives screen reader users the "Narrated by"/"Length" labels */}
-                <div className="flex flex-col gap-1 text-[11px] leading-tight text-[#777B75]">
+                <div className="flex flex-col gap-1 text-[11px] leading-tight text-[#5F635D]">
                   <p className="flex items-center gap-1.5">
                     {/* Headphones icon */}
                     <svg
