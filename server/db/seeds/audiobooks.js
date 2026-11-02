@@ -15,7 +15,7 @@ export async function seed(knex) {
       description:
         'A gripping psychological thriller filled with dark secrets, unexpected twists, and suspense.',
       cover_url:
-        'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1781189968i/249334199.jpg',
+        '/images/The Witch.webp',
     },
     {
       id: 2,
@@ -26,7 +26,7 @@ export async function seed(knex) {
       description:
         'An emotional story exploring love, relationships, and the lasting impact of the people we meet.',
       cover_url:
-        'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1745508457i/228110489.jpg',
+        '/images/Heart the Lover.webp',
     },
     {
       id: 3,
@@ -37,7 +37,7 @@ export async function seed(knex) {
       description:
         'The story of a fictional 1970s rock band, their rise to fame, and the relationships that ultimately tear them apart.',
       cover_url:
-        'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1580255154i/40597810.jpg',
+        '/images/Daisy Jones and the Six.webp',
     },
     {
       id: 4,
@@ -48,7 +48,7 @@ export async function seed(knex) {
       description:
         'A young woman takes a job as a housemaid for a wealthy family, only to discover that nothing is quite as it seems.',
       cover_url:
-        'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1646534743i/60556912.jpg',
+        '/images/The Housemaid.webp',
     },
     {
       id: 5,
@@ -59,7 +59,7 @@ export async function seed(knex) {
       description:
         'An ageing Hollywood icon reveals the truth behind her glamorous career, seven marriages, and greatest love.',
       cover_url:
-        'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1664458703i/32620332.jpg',
+        '/images/The Seven Husbands of Evelyn Hugo.webp',
     },
     {
       id: 6,
@@ -70,7 +70,7 @@ export async function seed(knex) {
       description:
         'A psychotherapist becomes obsessed with uncovering why a famous painter stopped speaking after a shocking crime.',
       cover_url:
-        'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1668782119i/40097951.jpg',
+        '/images/The Silent Patient.webp',
     },
   ])
 }
