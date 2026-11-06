@@ -2,12 +2,6 @@ import { getAudiobooks } from '../apis/audiobooks'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 
-// const audiobooks = [
-//   { id: 1, title: 'The Witch', author: 'Freida McFadden' },
-//   { id: 2, title: 'Heart the Lover', author: 'Lily King' },
-//   { id: 3, title: 'Daisy Jones and the Six', author: 'Taylor Jenkins Reid' },
-// ]
-
 function Home() {
   const {
     data: audiobooks,
