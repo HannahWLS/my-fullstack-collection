@@ -14,8 +14,7 @@ export async function seed(knex) {
       length: '8h 30m',
       description:
         'A gripping psychological thriller filled with dark secrets, unexpected twists, and suspense.',
-      cover_url:
-        '/images/The Witch.webp',
+      cover_url: '/images/the-witch.webp',
     },
     {
       id: 2,
@@ -25,8 +24,7 @@ export async function seed(knex) {
       length: '9h 15m',
       description:
         'An emotional story exploring love, relationships, and the lasting impact of the people we meet.',
-      cover_url:
-        '/images/Heart the Lover.webp',
+      cover_url: '/images/heart-the-lover.webp',
     },
     {
       id: 3,
@@ -36,8 +34,7 @@ export async function seed(knex) {
       length: '9h 3m',
       description:
         'The story of a fictional 1970s rock band, their rise to fame, and the relationships that ultimately tear them apart.',
-      cover_url:
-        '/images/Daisy Jones and the Six.webp',
+      cover_url: '/images/daisy-jones-and-the-six.webp',
     },
     {
       id: 4,
@@ -47,8 +44,7 @@ export async function seed(knex) {
       length: '9h 46m',
       description:
         'A young woman takes a job as a housemaid for a wealthy family, only to discover that nothing is quite as it seems.',
-      cover_url:
-        '/images/The Housemaid.webp',
+      cover_url: '/images/the-housemaid.webp',
     },
     {
       id: 5,
@@ -58,8 +54,7 @@ export async function seed(knex) {
       length: '12h 10m',
       description:
         'An ageing Hollywood icon reveals the truth behind her glamorous career, seven marriages, and greatest love.',
-      cover_url:
-        '/images/The Seven Husbands of Evelyn Hugo.webp',
+      cover_url: '/images/the-seven-husbands-of-evelyn-hugo.webp',
     },
     {
       id: 6,
@@ -69,8 +64,7 @@ export async function seed(knex) {
       length: '8h 43m',
       description:
         'A psychotherapist becomes obsessed with uncovering why a famous painter stopped speaking after a shocking crime.',
-      cover_url:
-        '/images/The Silent Patient.webp',
+      cover_url: '/images/the-silent-patient.webp',
     },
   ])
 }
